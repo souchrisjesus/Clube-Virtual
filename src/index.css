@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #f4f425;
+  --color-background-light: #f8f8f5;
+  --color-background-dark: #222210;
+  --color-accent-pink: #ff00ff;
+  --color-accent-green: #39ff14;
+  --color-accent-blue: #00f0ff;
+  
+  --shadow-brutal: 3px 3px 0px 0px #000;
+  --shadow-brutal-lg: 6px 6px 0px 0px #000;
+  --radius-header: 40px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-display);
+    @apply bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100;
+  }
+  
+  .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 700,
+      'GRAD' 0,
+      'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+  }
+}
+
+@layer components {
+  .neobrutal-border {
+    @apply border-2 border-black;
+  }
+  .neobrutal-shadow {
+    @apply shadow-[3px_3px_0px_0px_#000];
+  }
+  .neobrutal-shadow-lg {
+    @apply shadow-[6px_6px_0px_0px_#000];
+  }
+  .active-item {
+    @apply translate-x-[-1px] translate-y-[-1px] shadow-[4px_4px_0px_0px_#000];
+  }
+  .neo-button {
+    @apply transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+
+  /* Custom Scrollbar & Layout Stability */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* Mobile: Hide scrollbar visual but keep scroll functionality */
+  @media (max-width: 768px) {
+    * {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;     /* Firefox */
+    }
+    *::-webkit-scrollbar {
+      display: none;             /* Chrome, Safari and Opera */
+    }
+  }
+
+  /* Desktop: Neobrutalist Scrollbar */
+  @media (min-width: 769px) {
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: #000 #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #fff;
+      border-left: 2px solid #000;
+    }
+
+    .dark ::-webkit-scrollbar-track {
+      background: #222210;
+      border-left: 2px solid #fff;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #f4f425; /* Primary color */
+      border: 2px solid #000;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+      background: #f4f425;
+      border: 2px solid #fff;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff00ff; /* Accent pink on hover */
+    }
+  }
+}
